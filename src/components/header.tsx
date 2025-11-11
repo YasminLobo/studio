@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, Search, User } from "lucide-react";
+import { Bell, Search, User, LogOut } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -46,8 +46,8 @@ export function Header() {
                 key={link.name}
                 href={link.href}
                 className={cn(
-                  "transition-colors hover:text-foreground/80",
-                  pathname === link.href ? "text-foreground font-bold" : "text-foreground/60"
+                  "transition-colors hover:text-primary",
+                  pathname === link.href ? "text-primary font-bold" : "text-foreground/60"
                 )}
               >
                 {link.name}
@@ -77,7 +77,10 @@ export function Header() {
               <DropdownMenuItem>Ajuda</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
-                <Link href="/login">Sair</Link>
+                <Link href="/login" className="flex items-center">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Sair
+                </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

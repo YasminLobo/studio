@@ -21,24 +21,33 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Logo } from "@/components/logo";
+import { CodeEffect } from "@/components/code-effect";
+import { useToast } from "@/hooks/use-toast";
+
 
 export default function SignupPage() {
   const router = useRouter();
+  const { toast } = useToast();
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
-    // Mock signup logic
+    // In a real app, you would add the new user to your user list/database.
+    toast({
+      title: "Conta criada!",
+      description: "Seu cadastro foi realizado com sucesso.",
+    });
     router.push("/browse");
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-       <div className="absolute top-8 left-8">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 relative overflow-hidden">
+      <CodeEffect />
+      <div className="absolute top-8 left-8 z-10">
         <Logo />
       </div>
-      <Card className="w-full max-w-md bg-card/80 backdrop-blur-sm">
+      <Card className="w-full max-w-md bg-card/80 backdrop-blur-sm border-primary/20 z-10">
         <CardHeader>
-          <CardTitle className="text-3xl font-headline">Criar Conta</CardTitle>
+          <CardTitle className="text-3xl font-headline text-primary">// Criar Conta</CardTitle>
           <CardDescription>
             Comece sua jornada de aprendizado conosco.
           </CardDescription>
@@ -47,7 +56,7 @@ export default function SignupPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name">Nome</Label>
-              <Input id="name" type="text" placeholder="Seu nome completo" required className="bg-muted/50"/>
+              <Input id="name" type="text" placeholder="Seu nome completo" required className="bg-background/50 border-primary/30 focus:border-primary"/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
@@ -56,17 +65,17 @@ export default function SignupPage() {
                 type="email"
                 placeholder="seuemail@exemplo.com"
                 required
-                className="bg-muted/50"
+                className="bg-background/50 border-primary/30 focus:border-primary"
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Senha</Label>
-              <Input id="password" type="password" required className="bg-muted/50"/>
+              <Input id="password" type="password" required className="bg-background/50 border-primary/30 focus:border-primary"/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="subscription">Plano de Assinatura</Label>
               <Select name="subscription" required>
-                <SelectTrigger className="bg-muted/50">
+                <SelectTrigger className="bg-background/50 border-primary/30 focus:border-primary">
                   <SelectValue placeholder="Selecione um plano" />
                 </SelectTrigger>
                 <SelectContent>
@@ -78,13 +87,13 @@ export default function SignupPage() {
             </div>
           </CardContent>
           <CardFooter className="flex flex-col items-stretch gap-4">
-            <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-              Cadastrar
+            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+              Cadastrar()
             </Button>
             <CardDescription className="text-center">
-              Já tem uma conta?{" "}
+              {"Já tem uma conta? "}
               <Link href="/login" className="text-primary hover:underline">
-                Entrar.
+                login()
               </Link>
             </CardDescription>
           </CardFooter>

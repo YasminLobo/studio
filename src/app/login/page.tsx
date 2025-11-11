@@ -14,24 +14,48 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/logo";
+import { CodeEffect } from "@/components/code-effect";
+import users from "@/lib/users.json";
+import { useToast } from "@/hooks/use-toast";
+import React from "react";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { toast } = useToast();
+  const [email, setEmail] = React.useState('');
+  const [password, setPassword] = React.useState('');
+
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Mock login logic
-    router.push("/browse");
+    const user = users.users.find(
+      (u) => u.email === email && u.password === password
+    );
+
+    if (user) {
+      toast({
+        title: "Login bem-sucedido!",
+        description: `Bem-vindo de volta, ${user.name}.`,
+      });
+      router.push("/browse");
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Falha no login",
+        description: "Email ou senha incorretos.",
+      });
+    }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div className="absolute top-8 left-8">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 relative overflow-hidden">
+      <CodeEffect />
+      <div className="absolute top-8 left-8 z-10">
         <Logo />
       </div>
-      <Card className="w-full max-w-md bg-card/80 backdrop-blur-sm">
+      <Card className="w-full max-w-md bg-card/80 backdrop-blur-sm border-primary/20 z-10">
         <CardHeader>
-          <CardTitle className="text-3xl font-headline">Entrar</CardTitle>
+          <CardTitle className="text-3xl font-headline text-primary">// Entrar</CardTitle>
         </CardHeader>
         <form onSubmit={handleLogin}>
           <CardContent className="space-y-4">
@@ -42,22 +66,31 @@ export default function LoginPage() {
                 type="email"
                 placeholder="seuemail@exemplo.com"
                 required
-                className="bg-muted/50"
+                className="bg-background/50 border-primary/30 focus:border-primary"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Senha</Label>
-              <Input id="password" type="password" required className="bg-muted/50" />
+              <Input 
+                id="password" 
+                type="password" 
+                required 
+                className="bg-background/50 border-primary/30 focus:border-primary"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
             </div>
           </CardContent>
           <CardFooter className="flex flex-col items-stretch gap-4">
-            <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-              Entrar
+            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+              Login()
             </Button>
             <CardDescription className="text-center">
-              Novo por aqui?{" "}
+              {"Novo por aqui? "}
               <Link href="/signup" className="text-primary hover:underline">
-                Cadastre-se agora.
+                signup()
               </Link>
             </CardDescription>
           </CardFooter>

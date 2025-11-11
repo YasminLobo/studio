@@ -23,7 +23,7 @@ export function Hero({ content }: HeroProps) {
         data-ai-hint={imageHint}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/50 to-transparent" />
       <div className="absolute bottom-0 left-0 p-4 md:p-8 lg:p-12 w-full md:w-2/3 lg:w-1/2">
         <div className="space-y-4">
           <h1 className="text-4xl md:text-6xl font-headline font-bold text-white drop-shadow-lg">
@@ -39,7 +39,7 @@ export function Hero({ content }: HeroProps) {
                 Assistir
               </Link>
             </Button>
-            <Button asChild size="lg" variant="secondary" className="bg-white/30 hover:bg-white/20 text-white backdrop-blur-sm">
+            <Button asChild size="lg" variant="secondary" className="bg-white/20 hover:bg-white/10 text-white backdrop-blur-sm">
               <Link href={`/title/${content.id}`}>
                 <Info className="mr-2 h-6 w-6" />
                 Mais Informações
