@@ -1,3 +1,124 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "Abstract flowing colors",
+      "imageUrl": "https://images.unsplash.com/photo-1690049121171-7cdbf383533b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGNvbG9yfGVufDB8fHx8MTc2MjgyMjIwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract color"
+    },
+    {
+      "id": "2",
+      "description": "City skyline at night",
+      "imageUrl": "https://images.unsplash.com/photo-1513061379709-ef0cd1695189?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaXR5JTIwbmlnaHR8ZW58MHx8fHwxNzYyODQyMzcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city night"
+    },
+    {
+      "id": "3",
+      "description": "Lush green forest",
+      "imageUrl": "https://images.unsplash.com/photo-1495395226200-8fbf6b720b8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm9yZXN0JTIwcGF0aHxlbnwwfHx8fDE3NjI4MTYyMjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "forest path"
+    },
+    {
+      "id": "4",
+      "description": "Mountain range at sunset",
+      "imageUrl": "https://images.unsplash.com/photo-1611366376326-5eaf36b54355?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb3VudGFpbiUyMHN1bnNldHxlbnwwfHx8fDE3NjI4NzE0MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain sunset"
+    },
+    {
+      "id": "5",
+      "description": "Old library with books",
+      "imageUrl": "https://images.unsplash.com/photo-1485322551133-3a4c27a9d925?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsaWJyYXJ5JTIwYm9va3N8ZW58MHx8fHwxNzYyODc5OTA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "library books"
+    },
+    {
+      "id": "6",
+      "description": "Futuristic cityscape",
+      "imageUrl": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwY2l0eXxlbnwwfHx8fDE3NjI4NzM0MzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic city"
+    },
+    {
+      "id": "7",
+      "description": "Close up of a computer circuit board",
+      "imageUrl": "https://images.unsplash.com/photo-1697952431907-8542919a16b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaXJjdWl0JTIwYm9hcmR8ZW58MHx8fHwxNzYyODc5NjE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "circuit board"
+    },
+    {
+      "id": "8",
+      "description": "A quiet beach with waves",
+      "imageUrl": "https://images.unsplash.com/photo-1491378630646-3440efa57c3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiZWFjaCUyMHdhdmVzfGVufDB8fHx8MTc2MjgyMzQ1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beach waves"
+    },
+    {
+      "id": "9",
+      "description": "A rocket launching into space",
+      "imageUrl": "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyb2NrZXQlMjBsYXVuY2h8ZW58MHx8fHwxNzYyODUxMzM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rocket launch"
+    },
+    {
+      "id": "10",
+      "description": "A painter's palette with various colors",
+      "imageUrl": "https://images.unsplash.com/photo-1591724316824-a6986e18e5c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwYWludCUyMHBhbGV0dGV8ZW58MHx8fHwxNzYyODI3NTMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "paint palette"
+    },
+    {
+      "id": "11",
+      "description": "A child looking through a telescope",
+      "imageUrl": "https://images.unsplash.com/photo-1761297576157-f5987422a87b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaGlsZCUyMHRlbGVzY29wZXxlbnwwfHx8fDE3NjI5MDIzMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "child telescope"
+    },
+    {
+      "id": "12",
+      "description": "A group of young people collaborating",
+      "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0ZWFtJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fDE3NjI4NTg3ODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "team collaboration"
+    },
+    {
+      "id": "13",
+      "description": "An adult teaching a class",
+      "imageUrl": "https://images.unsplash.com/photo-1574132190990-cfd62178bb1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0ZWFjaGVyJTIwY2xhc3N8ZW58MHx8fHwxNzYyOTAyMzEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "teacher class"
+    },
+    {
+      "id": "14",
+      "description": "A historical document with a quill",
+      "imageUrl": "https://images.unsplash.com/photo-1693859607572-d3dc248a79ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGlzdG9yeSUyMGRvY3VtZW50fGVufDB8fHx8MTc2MjkwMjMxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "history document"
+    },
+    {
+      "id": "15",
+      "description": "A DNA helix structure",
+      "imageUrl": "https://images.unsplash.com/photo-1738944910367-1544d7c1184a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkbmElMjBzY2llbmNlfGVufDB8fHx8MTc2MjkwMjMxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dna science"
+    },
+    {
+      "id": "16",
+      "description": "A person coding on a laptop",
+      "imageUrl": "https://images.unsplash.com/photo-1561347981-969c80cf4463?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBjb2Rpbmd8ZW58MHx8fHwxNzYyODU4MDY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person coding"
+    },
+    {
+      "id": "17",
+      "description": "A compass on an old map",
+      "imageUrl": "https://images.unsplash.com/photo-1619467416348-6a782839e95f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhZHZlbnR1cmUlMjBtYXB8ZW58MHx8fHwxNzYyOTAyMzEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "adventure map"
+    },
+    {
+      "id": "18",
+      "description": "A brain with interconnected nodes",
+      "imageUrl": "https://images.unsplash.com/photo-1674027444636-ce7379d51252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxicmFpbiUyMG5ldHdvcmt8ZW58MHx8fHwxNzYyODcxMjYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "brain network"
+    },
+    {
+      "id": "19",
+      "description": "A chef preparing a meal",
+      "imageUrl": "https://images.unsplash.com/photo-1663530761401-15eefb544889?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaGVmJTIwY29va2luZ3xlbnwwfHx8fDE3NjI4NTUzNDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chef cooking"
+    },
+    {
+      "id": "20",
+      "description": "A stage with a spotlight",
+      "imageUrl": "https://images.unsplash.com/photo-1615754890634-69ac8bca7189?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdGFnZSUyMHNwb3RsaWdodHxlbnwwfHx8fDE3NjI4NTA3ODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stage spotlight"
+    }
+  ]
 }
