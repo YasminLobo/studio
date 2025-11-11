@@ -27,7 +27,7 @@ export function CodeEffect() {
 
   useEffect(() => {
     const generateLines = () => {
-      const newLines = Array.from({ length: 30 }).map((_, i) => {
+      const newLines = Array.from({ length: 50 }).map((_, i) => {
         const snippet = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
         const style: React.CSSProperties = {
           left: `${Math.random() * 100}%`,
