@@ -11,15 +11,23 @@ import { useEffect, useState } from 'react';
 import type { Content } from '@/lib/data';
 
 export default function TitlePage({ params }: { params: { id: string } }) {
-  const [content, setContent] = useState<Content | null | undefined>(null);
+  const [content, setContent] = useState<Content | null | undefined>(undefined);
 
   useEffect(() => {
-    const fetchedContent = getContentById(params.id);
-    setContent(fetchedContent);
+    // A busca inicial de dados agora é mais segura
+    const loadContent = async () => {
+      // Mesmo que getContentById seja síncrono agora,
+      // preparar para assincronicidade é uma boa prática.
+      await Promise.resolve(); 
+      const fetchedContent = getContentById(params.id);
+      setContent(fetchedContent);
+    };
+    
+    loadContent();
   }, [params.id]);
 
-  if (content === null) {
-    return <div>Carregando...</div>; // Ou um componente de skeleton
+  if (content === undefined) {
+    return <div>Carregando...</div>; // Estado inicial de carregamento
   }
 
   if (!content) {
