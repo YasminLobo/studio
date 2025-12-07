@@ -1,13 +1,10 @@
-// Import the functions you need from the SDKs you need
+
 import { initializeApp, getApp, getApps } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// TODO: COLE SUAS CREDENCIAIS DO FIREBASE AQUI
+// Você pode encontrar essas credenciais nas configurações do seu projeto no Firebase Console.
 const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
   authDomain: "YOUR_AUTH_DOMAIN",
@@ -18,9 +15,18 @@ const firebaseConfig = {
   measurementId: "YOUR_MEASUREMENT_ID"
 };
 
-// Initialize Firebase
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const db = getFirestore(app);
-const auth = getAuth(app);
+// --- Não edite abaixo desta linha ---
+
+let app;
+let db;
+let auth;
+
+if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+  app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+  db = getFirestore(app);
+  auth = getAuth(app);
+} else {
+  console.warn("Configuração do Firebase está incompleta. Por favor, adicione suas credenciais em src/firebase/config.ts");
+}
 
 export { app, db, auth };
