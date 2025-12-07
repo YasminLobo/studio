@@ -26,8 +26,6 @@ import { useToast } from '@/hooks/use-toast';
 import { Header } from '@/components/header';
 import type { AgeRating } from '@/lib/data';
 
-type ContentType = 'video' | 'audio';
-
 export default function AdminPage() {
   const { db } = useFirebase();
   const { toast } = useToast();
@@ -40,12 +38,11 @@ export default function AdminPage() {
   const [year, setYear] = useState(new Date().getFullYear());
   const [duration, setDuration] = useState('');
   const [coverImageUrl, setCoverImageUrl] = useState('');
-  const [contentType, setContentType] = useState<ContentType | ''>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!db || !title || !contentUrl || !ageRating || !coverImageUrl || !contentType) {
+    if (!db || !title || !contentUrl || !ageRating || !coverImageUrl) {
       toast({
         variant: 'destructive',
         title: 'Erro de Validação',
@@ -69,7 +66,7 @@ export default function AdminPage() {
         year,
         duration,
         coverImageUrl,
-        contentType,
+        contentType: 'audio', // Sempre será áudio
       });
 
       toast({
@@ -85,7 +82,6 @@ export default function AdminPage() {
       setYear(new Date().getFullYear());
       setDuration('');
       setCoverImageUrl('');
-      setContentType('');
 
       // Redireciona para a página de browse após um pequeno delay
       setTimeout(() => router.push('/browse'), 1000);
@@ -109,10 +105,10 @@ export default function AdminPage() {
         <Card className="max-w-2xl mx-auto bg-card/80 backdrop-blur-sm border-primary/20">
           <CardHeader>
             <CardTitle className="text-3xl font-headline text-primary">
-              // Adicionar Novo Conteúdo
+              // Adicionar Novo Áudio (MP3)
             </CardTitle>
             <CardDescription>
-              Preencha o formulário para adicionar um novo vídeo ou áudio ao catálogo.
+              Preencha o formulário para adicionar um novo áudio ao catálogo.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -141,29 +137,12 @@ export default function AdminPage() {
                     Cole a URL de uma imagem pública para a capa do conteúdo.
                 </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                    <Label htmlFor="contentType">Tipo de Conteúdo</Label>
-                    <Select
-                        onValueChange={(value: ContentType) => setContentType(value)}
-                        value={contentType} required
-                    >
-                        <SelectTrigger id="contentType">
-                        <SelectValue placeholder="Selecione o tipo" />
-                        </SelectTrigger>
-                        <SelectContent>
-                        <SelectItem value="video">Vídeo</SelectItem>
-                        <SelectItem value="audio">Áudio (MP3)</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-                <div className="space-y-2">
-                    <Label htmlFor="contentUrl">URL do Conteúdo</Label>
-                    <Input
-                        id="contentUrl" value={contentUrl} onChange={(e) => setContentUrl(e.target.value)}
-                        placeholder="https://... (YouTube, MP3, etc)" required type="url"
-                    />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="contentUrl">URL do Áudio (MP3)</Label>
+                <Input
+                    id="contentUrl" value={contentUrl} onChange={(e) => setContentUrl(e.target.value)}
+                    placeholder="https://.../arquivo.mp3" required type="url"
+                />
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">

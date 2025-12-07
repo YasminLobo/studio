@@ -59,7 +59,7 @@
         },
         "contentType": {
           "type": "string",
-          "enum": ["video", "audio"]
+          "enum": ["audio"]
         },
         "duration": {
           "type": "string"
