@@ -6,7 +6,10 @@ service cloud.firestore {
     }
     match /content/{contentId} {
       allow read: if request.auth != null;
-      allow write: if false; // Ninguém pode escrever na coleção de conteúdo
+      // Permite a criação de novos conteúdos por qualquer usuário autenticado.
+      // A atualização e exclusão ainda estão bloqueadas.
+      allow create: if request.auth != null;
+      allow update, delete: if false;
     }
   }
 }
