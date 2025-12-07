@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import { FirebaseProvider } from '@/firebase/provider';
 
 export const metadata: Metadata = {
   title: 'SENAIFLIX',
@@ -21,7 +22,9 @@ export default function RootLayout({
         <script src="https://cdn.jsdelivr.net/npm/hls.js@latest" async></script>
       </head>
       <body className="font-body bg-background antialiased">
-        {children}
+        <FirebaseProvider>
+          {children}
+        </FirebaseProvider>
         <Toaster />
       </body>
     </html>

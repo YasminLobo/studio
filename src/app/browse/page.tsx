@@ -1,16 +1,48 @@
+"use client";
+
+import { useEffect, useState } from 'react';
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { ContentCarousel } from "@/components/content-carousel";
-import {
-  continueWatching,
-  trendingContent,
-  infantilContent,
-  jovemContent,
-  adultoContent,
+import { 
+  initializeContent, 
+  getContinueWatching,
+  getTrendingContent,
+  getInfantilContent,
+  getJovemContent,
+  getAdultoContent,
+  Content 
 } from "@/lib/data";
 
 export default function BrowsePage() {
-  const featuredContent = trendingContent[0];
+  const [featuredContent, setFeaturedContent] = useState<Content | null>(null);
+  const [continueWatching, setContinueWatching] = useState<Content[]>([]);
+  const [trendingContent, setTrendingContent] = useState<Content[]>([]);
+  const [infantilContent, setInfantilContent] = useState<Content[]>([]);
+  const [jovemContent, setJovemContent] = useState<Content[]>([]);
+  const [adultoContent, setAdultoContent] = useState<Content[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadData = async () => {
+      await initializeContent();
+      const trending = getTrendingContent();
+      setFeaturedContent(trending[0] || null);
+      setContinueWatching(getContinueWatching());
+      setTrendingContent(trending);
+      setInfantilContent(getInfantilContent());
+      setJovemContent(getJovemContent());
+      setAdultoContent(getAdultoContent());
+      setLoading(false);
+    };
+
+    loadData();
+  }, []);
+
+  if (loading || !featuredContent) {
+    // Você pode adicionar um componente de loading aqui
+    return <div>Carregando...</div>;
+  }
 
   return (
     <div className="bg-background min-h-screen">

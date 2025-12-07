@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user of the application.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The unique identifier for the user, from Firebase Auth."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "subscription": {
+          "type": "string",
+          "enum": ["iniciante", "intermediario", "avancado"],
+          "description": "The user's subscription plan."
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The timestamp when the user account was created."
+        }
+      },
+      "required": ["uid", "name", "email", "subscription", "createdAt"]
+    },
+    "Content": {
+      "title": "Content",
+      "description": "Represents a piece of educational content, like a video.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "coverId": {
+          "type": "string"
+        },
+        "ageRating": {
+          "type": "string",
+          "enum": ["Iniciante", "Intermediário", "Avançado"]
+        },
+        "videoUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "year": {
+          "type": "number"
+        }
+      },
+      "required": ["id", "title", "description", "coverId", "ageRating", "videoUrl", "duration", "year"]
+    }
+  },
+  "auth": {
+    "providers": ["email"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/User"
+      },
+      "description": "Stores user profile information."
+    },
+    "/content/{contentId}": {
+      "schema": {
+        "$ref": "#/entities/Content"
+      },
+      "description": "Stores all the educational video content."
+    }
+  }
+}

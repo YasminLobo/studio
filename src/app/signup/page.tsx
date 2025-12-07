@@ -23,20 +23,51 @@ import {
 import { Logo } from "@/components/logo";
 import { CodeEffect } from "@/components/code-effect";
 import { useToast } from "@/hooks/use-toast";
+import React from "react";
+import { useFirebase } from "@/firebase/provider";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
 
 
 export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { auth, db } = useFirebase();
+  const [name, setName] = React.useState('');
+  const [email, setEmail] = React.useState('');
+  const [password, setPassword] = React.useState('');
+  const [subscription, setSubscription] = React.useState('');
 
-  const handleSignup = (e: React.FormEvent) => {
+
+  const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you would add the new user to your user list/database.
-    toast({
-      title: "Conta criada!",
-      description: "Seu cadastro foi realizado com sucesso.",
-    });
-    router.push("/browse");
+    if (!auth || !db) return;
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // Salva informações adicionais no Firestore
+      await setDoc(doc(db, "users", user.uid), {
+        name: name,
+        email: user.email,
+        subscription: subscription,
+        createdAt: new Date(),
+      });
+      
+      toast({
+        title: "Conta criada!",
+        description: "Seu cadastro foi realizado com sucesso.",
+      });
+      router.push("/browse");
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Erro no cadastro",
+        description: error.message,
+      });
+      console.error("Erro no cadastro:", error);
+    }
   };
 
   return (
@@ -56,7 +87,7 @@ export default function SignupPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name">Nome</Label>
-              <Input id="name" type="text" placeholder="Seu nome completo" required className="bg-background/50 border-primary/30 focus:border-primary"/>
+              <Input id="name" type="text" placeholder="Seu nome completo" required className="bg-background/50 border-primary/30 focus:border-primary" value={name} onChange={(e) => setName(e.target.value)}/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
@@ -66,15 +97,17 @@ export default function SignupPage() {
                 placeholder="seuemail@exemplo.com"
                 required
                 className="bg-background/50 border-primary/30 focus:border-primary"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Senha</Label>
-              <Input id="password" type="password" required className="bg-background/50 border-primary/30 focus:border-primary"/>
+              <Input id="password" type="password" required className="bg-background/50 border-primary/30 focus:border-primary" value={password} onChange={(e) => setPassword(e.target.value)}/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="subscription">Plano de Assinatura</Label>
-              <Select name="subscription" required>
+              <Select name="subscription" required onValueChange={setSubscription}>
                 <SelectTrigger className="bg-background/50 border-primary/30 focus:border-primary">
                   <SelectValue placeholder="Selecione um plano" />
                 </SelectTrigger>

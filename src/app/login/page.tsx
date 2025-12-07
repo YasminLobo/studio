@@ -15,35 +15,39 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/logo";
 import { CodeEffect } from "@/components/code-effect";
-import users from "@/lib/users.json";
 import { useToast } from "@/hooks/use-toast";
 import React from "react";
+import { useFirebase } from "@/firebase/provider";
+import { signInWithEmailAndPassword } from "firebase/auth";
+
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { auth } = useFirebase();
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
 
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const user = users.users.find(
-      (u) => u.email === email && u.password === password
-    );
+    if (!auth) return;
 
-    if (user) {
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
       toast({
         title: "Login bem-sucedido!",
-        description: `Bem-vindo de volta, ${user.name}.`,
+        description: `Bem-vindo de volta, ${user.email}.`,
       });
       router.push("/browse");
-    } else {
+    } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Falha no login",
         description: "Email ou senha incorretos.",
       });
+      console.error("Erro no login:", error);
     }
   };
 

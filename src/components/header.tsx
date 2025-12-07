@@ -13,13 +13,37 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./logo";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import React from "react";
+import { useFirebase } from "@/firebase/provider";
+import { signOut } from "firebase/auth";
+import { useToast } from "@/hooks/use-toast";
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { auth } = useFirebase();
+  const { toast } = useToast();
   const [isScrolled, setIsScrolled] = React.useState(false);
+
+  const handleLogout = async () => {
+    if (!auth) return;
+    try {
+      await signOut(auth);
+      toast({
+        title: "Logout realizado",
+        description: "Você foi desconectado com sucesso.",
+      });
+      router.push('/login');
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Erro no logout",
+        description: "Não foi possível fazer o logout.",
+      });
+    }
+  };
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -76,11 +100,9 @@ export function Header() {
               <DropdownMenuItem>Configurações</DropdownMenuItem>
               <DropdownMenuItem>Ajuda</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/login" className="flex items-center">
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Sair
-                </Link>
+              <DropdownMenuItem onClick={handleLogout} className="flex items-center cursor-pointer">
+                <LogOut className="mr-2 h-4 w-4" />
+                Sair
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
