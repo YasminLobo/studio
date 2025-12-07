@@ -20,20 +20,25 @@ const codeSnippets = [
   "<div><span></span></div>",
   "const [count, setCount] = useState(0);",
   "button.addEventListener('click', () => {});",
+  "const { data } = useQuery('todos');",
+  "type User = { id: string; name: string };",
+  "interface IComponentProps {}",
+  "z.object({ email: z.string().email() })",
 ];
+
+const NUM_COLUMNS = 30;
 
 export function CodeEffect() {
   const [lines, setLines] = useState<JSX.Element[]>([]);
 
   useEffect(() => {
     const generateLines = () => {
-      const newLines = Array.from({ length: 50 }).map((_, i) => {
+      const newLines = Array.from({ length: NUM_COLUMNS }).map((_, i) => {
         const snippet = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
         const style: React.CSSProperties = {
-          left: `${Math.random() * 100}%`,
-          animationDelay: `${Math.random() * 10}s`,
-          animationDuration: `${5 + Math.random() * 5}s`,
-          transform: `scale(${0.5 + Math.random() * 0.5})`
+          left: `${(i / NUM_COLUMNS) * 100}%`,
+          animationDelay: `${Math.random() * 15}s`,
+          animationDuration: `${7 + Math.random() * 8}s`,
         };
         return <span key={i} style={style}>{snippet}</span>;
       });
@@ -41,9 +46,7 @@ export function CodeEffect() {
     };
 
     generateLines();
-    const interval = setInterval(generateLines, 10000); // Regenerate lines every 10 seconds
-
-    return () => clearInterval(interval);
+    // No need for an interval if the animation is infinite
   }, []);
 
   return <div className="code-effect">{lines}</div>;
