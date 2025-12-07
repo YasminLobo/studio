@@ -33,7 +33,7 @@
     },
     "Content": {
       "title": "Content",
-      "description": "Represents a piece of educational content, like a video.",
+      "description": "Represents a piece of educational content, like a video or audio.",
       "type": "object",
       "properties": {
         "id": {
@@ -53,9 +53,13 @@
           "type": "string",
           "enum": ["Iniciante", "Intermediário", "Avançado"]
         },
-        "videoUrl": {
+        "contentUrl": {
           "type": "string",
           "format": "uri"
+        },
+        "contentType": {
+          "type": "string",
+          "enum": ["video", "audio"]
         },
         "duration": {
           "type": "string"
@@ -64,7 +68,7 @@
           "type": "number"
         }
       },
-      "required": ["id", "title", "description", "coverImageUrl", "ageRating", "videoUrl", "duration", "year"]
+      "required": ["id", "title", "description", "coverImageUrl", "ageRating", "contentUrl", "contentType", "duration", "year"]
     }
   },
   "auth": {
@@ -81,7 +85,7 @@
       "schema": {
         "$ref": "#/entities/Content"
       },
-      "description": "Stores all the educational video content."
+      "description": "Stores all the educational video and audio content."
     }
   }
 }

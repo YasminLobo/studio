@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { addDoc, collection, doc, updateDoc } from 'firebase/firestore';
+import { addDoc, collection, doc } from 'firebase/firestore';
 import { useFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import {
@@ -26,6 +26,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Header } from '@/components/header';
 import type { AgeRating } from '@/lib/data';
 
+type ContentType = 'video' | 'audio';
+
 export default function AdminPage() {
   const { db } = useFirebase();
   const { toast } = useToast();
@@ -33,16 +35,17 @@ export default function AdminPage() {
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [videoUrl, setVideoUrl] = useState('');
+  const [contentUrl, setContentUrl] = useState('');
   const [ageRating, setAgeRating] = useState<AgeRating | ''>('');
   const [year, setYear] = useState(new Date().getFullYear());
   const [duration, setDuration] = useState('');
   const [coverImageUrl, setCoverImageUrl] = useState('');
+  const [contentType, setContentType] = useState<ContentType | ''>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!db || !title || !videoUrl || !ageRating || !coverImageUrl) {
+    if (!db || !title || !contentUrl || !ageRating || !coverImageUrl || !contentType) {
       toast({
         variant: 'destructive',
         title: 'Erro de Validação',
@@ -61,11 +64,12 @@ export default function AdminPage() {
         id: newDocRef.id,
         title,
         description,
-        videoUrl,
+        contentUrl,
         ageRating,
         year,
         duration,
         coverImageUrl,
+        contentType,
       });
 
       toast({
@@ -76,11 +80,12 @@ export default function AdminPage() {
       // Limpa o formulário
       setTitle('');
       setDescription('');
-      setVideoUrl('');
+      setContentUrl('');
       setAgeRating('');
       setYear(new Date().getFullYear());
       setDuration('');
       setCoverImageUrl('');
+      setContentType('');
 
       // Redireciona para a página de browse após um pequeno delay
       setTimeout(() => router.push('/browse'), 1000);
@@ -107,7 +112,7 @@ export default function AdminPage() {
               // Adicionar Novo Conteúdo
             </CardTitle>
             <CardDescription>
-              Preencha o formulário para adicionar um novo vídeo ao catálogo.
+              Preencha o formulário para adicionar um novo vídeo ou áudio ao catálogo.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -123,7 +128,7 @@ export default function AdminPage() {
                 <Label htmlFor="description">Descrição</Label>
                 <Textarea
                   id="description" value={description} onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Uma breve sinopse sobre o vídeo..."
+                  placeholder="Uma breve sinopse sobre o conteúdo..."
                 />
               </div>
                <div className="space-y-2">
@@ -133,15 +138,32 @@ export default function AdminPage() {
                     placeholder="https://exemplo.com/imagem.jpg" required type="url"
                     />
                 <p className="text-xs text-muted-foreground">
-                    Cole a URL de uma imagem pública para a capa do vídeo.
+                    Cole a URL de uma imagem pública para a capa do conteúdo.
                 </p>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="videoUrl">URL do Vídeo (YouTube)</Label>
-                <Input
-                  id="videoUrl" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)}
-                  placeholder="https://www.youtube.com/watch?v=..." required type="url"
-                />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                    <Label htmlFor="contentType">Tipo de Conteúdo</Label>
+                    <Select
+                        onValueChange={(value: ContentType) => setContentType(value)}
+                        value={contentType} required
+                    >
+                        <SelectTrigger id="contentType">
+                        <SelectValue placeholder="Selecione o tipo" />
+                        </SelectTrigger>
+                        <SelectContent>
+                        <SelectItem value="video">Vídeo</SelectItem>
+                        <SelectItem value="audio">Áudio (MP3)</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="contentUrl">URL do Conteúdo</Label>
+                    <Input
+                        id="contentUrl" value={contentUrl} onChange={(e) => setContentUrl(e.target.value)}
+                        placeholder="https://... (YouTube, MP3, etc)" required type="url"
+                    />
+                </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">

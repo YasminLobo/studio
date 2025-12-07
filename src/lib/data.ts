@@ -2,6 +2,7 @@ import { collection, getDocs, writeBatch, doc } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 
 export type AgeRating = 'Iniciante' | 'Intermediário' | 'Avançado';
+export type ContentType = 'video' | 'audio';
 
 export interface Content {
   id: string;
@@ -9,7 +10,8 @@ export interface Content {
   description: string;
   coverImageUrl: string;
   ageRating: AgeRating;
-  videoUrl: string;
+  contentUrl: string;
+  contentType: ContentType;
   duration: string;
   year: number;
 }
@@ -26,7 +28,8 @@ const localContentFallback: Omit<Content, 'id'>[] = [
       description: 'Aprenda os fundamentos do JavaScript, a linguagem da web. Cobre ES6+, async/await e mais.',
       coverImageUrl: 'https://images.unsplash.com/photo-1561347981-969c80cf4463?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBjb2Rpbmd8ZW58MHx8fHwxNzYyODU4MDY0fDA&ixlib=rb-4.1.0&q=80&w=1080',
       ageRating: 'Iniciante',
-      videoUrl: 'https://www.youtube.com/watch?v=PkZNo7MFNFg',
+      contentUrl: 'https://www.youtube.com/watch?v=PkZNo7MFNFg',
+      contentType: 'video',
       duration: '2h 30m',
       year: 2023,
     },
@@ -35,7 +38,8 @@ const localContentFallback: Omit<Content, 'id'>[] = [
       description: 'Mergulhe no React e aprenda a criar interfaces de usuário reativas e componentizadas.',
       coverImageUrl: 'https://images.unsplash.com/photo-1697952431907-8542919a16b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaXJjdWl0JTIwYm9hcmR8ZW58MHx8fHwxNzYyODc5NjE4fDA&ixlib=rb-4.1.0&q=80&w=1080',
       ageRating: 'Intermediário',
-      videoUrl: 'https://www.youtube.com/watch?v=s2skans2dP4',
+      contentUrl: 'https://www.youtube.com/watch?v=s2skans2dP4',
+      contentType: 'video',
       duration: '4h 15m',
       year: 2022,
     },
@@ -44,7 +48,8 @@ const localContentFallback: Omit<Content, 'id'>[] = [
       description: 'Construa APIs RESTful poderosas e escaláveis com Node.js e o framework Express.',
       coverImageUrl: 'https://images.unsplash.com/photo-1513061379709-ef0cd1695189?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaXR5JTIwbmlnaHR8ZW58MHx8fHwxNzYyODQyMzcwfDA&ixlib=rb-4.1.0&q=80&w=1080',
       ageRating: 'Intermediário',
-      videoUrl: 'https://www.youtube.com/watch?v=IOfDoyP1Aq0',
+      contentUrl: 'https://www.youtube.com/watch?v=IOfDoyP1Aq0',
+      contentType: 'video',
       duration: '3h 45m',
       year: 2023,
     },
@@ -53,7 +58,8 @@ const localContentFallback: Omit<Content, 'id'>[] = [
       description: 'Introdução ao Python com foco em manipulação de dados usando Pandas e NumPy.',
       coverImageUrl: 'https://images.unsplash.com/photo-1738944910367-1544d7c1184a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkbmElMjBzY2llbmNlfGVufDB8fHx8MTc2MjkwMjMxMnww&ixlib=rb-4.1.0&q=80&w=1080',
       ageRating: 'Avançado',
-      videoUrl: 'https://www.youtube.com/watch?v=PcnJd4_s2i8',
+      contentUrl: 'https://www.youtube.com/watch?v=PcnJd4_s2i8',
+      contentType: 'video',
       duration: '5h 00m',
       year: 2021,
     },
@@ -62,7 +68,8 @@ const localContentFallback: Omit<Content, 'id'>[] = [
       description: 'Domine os layouts modernos da web com as ferramentas mais poderosas do CSS.',
       coverImageUrl: 'https://images.unsplash.com/photo-1690049121171-7cdbf383533b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGNvbG9yfGVufDB8fHx8MTc2MjgyMjIwN3ww&ixlib=rb-4.1.0&q=80&w=1080',
       ageRating: 'Iniciante',
-      videoUrl: 'https://www.youtube.com/watch?v=Kbj2Zss-58w',
+      contentUrl: 'https://www.youtube.com/watch?v=Kbj2Zss-58w',
+      contentType: 'video',
       duration: '1h 50m',
       year: 2022,
     },
@@ -71,7 +78,8 @@ const localContentFallback: Omit<Content, 'id'>[] = [
       description: 'Conceitos fundamentais de IA, machine learning e redes neurais de forma prática.',
       coverImageUrl: 'https://images.unsplash.com/photo-1674027444636-ce7379d51252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxicmFpbiUyMG5ldHdvcmt8ZW58MHx8fHwxNzYyODcxMjYzfDA&ixlib=rb-4.1.0&q=80&w=1080',
       ageRating: 'Avançado',
-      videoUrl: 'https://www.youtube.com/watch?v=JyGGMyR3xM0',
+      contentUrl: 'https://www.youtube.com/watch?v=JyGGMyR3xM0',
+      contentType: 'video',
       duration: '4h 30m',
       year: 2023,
     },

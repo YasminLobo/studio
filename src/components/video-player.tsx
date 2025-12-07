@@ -1,6 +1,8 @@
+
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import type { Content } from '@/lib/data';
 
 // Make HLS available on the window object
 declare global {
@@ -9,9 +11,8 @@ declare global {
   }
 }
 
-interface VideoPlayerProps {
-  src: string;
-  contentId: string;
+interface MediaPlayerProps {
+  content: Content;
 }
 
 const getYouTubeVideoId = (url: string): string | null => {
@@ -32,39 +33,45 @@ const getYouTubeVideoId = (url: string): string | null => {
   return null;
 };
 
-
-const VideoPlayer: React.FC<VideoPlayerProps> = ({ src, contentId }) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
+const MediaPlayer: React.FC<MediaPlayerProps> = ({ content }) => {
+  const { id: contentId, contentUrl, contentType } = content;
+  const mediaRef = useRef<HTMLVideoElement & HTMLAudioElement>(null);
   const progressInterval = useRef<NodeJS.Timeout | null>(null);
-  const isYouTube = src.includes('youtube.com') || src.includes('youtu.be');
-  const youTubeVideoId = isYouTube ? getYouTubeVideoId(src) : null;
+  
+  const isYouTube = contentType === 'video' && (contentUrl.includes('youtube.com') || contentUrl.includes('youtu.be'));
+  const youTubeVideoId = isYouTube ? getYouTubeVideoId(contentUrl) : null;
+  const isHls = contentType === 'video' && contentUrl.endsWith('.m3u8');
+  const isAudio = contentType === 'audio';
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || isYouTube) return; // Don't run this for YouTube videos
+    const media = mediaRef.current;
+    if (!media || isYouTube) return;
 
     const savedProgress = localStorage.getItem(`progress_${contentId}`);
     if (savedProgress) {
-        video.currentTime = parseFloat(savedProgress);
+        media.currentTime = parseFloat(savedProgress);
     }
 
-    if (window.Hls && window.Hls.isSupported()) {
+    if (isHls && window.Hls && window.Hls.isSupported()) {
       const hls = new window.Hls();
-      hls.loadSource(src);
-      hls.attachMedia(video);
+      hls.loadSource(contentUrl);
+      hls.attachMedia(media);
       hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
-        video.play();
+        media.play().catch(e => console.error("Erro ao tentar tocar mídia HLS:", e));
       });
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = src;
-      video.addEventListener('loadedmetadata', () => {
-        video.play();
+    } else if (media.canPlayType('application/vnd.apple.mpegurl')) {
+      media.src = contentUrl;
+      media.addEventListener('loadedmetadata', () => {
+        media.play().catch(e => console.error("Erro ao tentar tocar mídia HLS (nativo):", e));
       });
+    } else if (isAudio) {
+        media.src = contentUrl;
+        media.play().catch(e => console.error("Erro ao tentar tocar áudio:", e));
     }
 
     const saveProgress = () => {
-        if(video.currentTime > 0 && !video.ended) {
-            localStorage.setItem(`progress_${contentId}`, video.currentTime.toString());
+        if(media.currentTime > 0 && !media.ended) {
+            localStorage.setItem(`progress_${contentId}`, media.currentTime.toString());
         }
     }
     
@@ -77,16 +84,17 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ src, contentId }) => {
         }
     }
 
-    video.addEventListener('ended', handleEnd);
+    media.addEventListener('ended', handleEnd);
 
     return () => {
       if (progressInterval.current) {
         clearInterval(progressInterval.current);
       }
-      video.removeEventListener('ended', handleEnd);
-      // Clean up HLS instance if necessary
+      if (media) {
+        media.removeEventListener('ended', handleEnd);
+      }
     };
-  }, [src, contentId, isYouTube]);
+  }, [contentId, contentUrl, isYouTube, isHls, isAudio]);
 
   if (isYouTube && youTubeVideoId) {
     return (
@@ -103,13 +111,30 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ src, contentId }) => {
     )
   }
 
+  if (isAudio) {
+      return (
+          <div className="w-full max-w-lg p-4 bg-gray-800 rounded-lg">
+             <audio
+                ref={mediaRef}
+                controls
+                className="w-full"
+            >
+                <source src={contentUrl} type="audio/mpeg" />
+                Seu navegador não suporta o elemento de áudio.
+            </audio>
+          </div>
+      )
+  }
+
+  // Fallback to video for HLS or other direct video links
   return (
     <video
-      ref={videoRef}
+      ref={mediaRef}
       controls
+      autoPlay
       className="w-full h-full"
     />
   );
 };
 
-export default VideoPlayer;
+export default MediaPlayer;
