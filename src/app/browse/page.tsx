@@ -20,9 +20,9 @@ export default function BrowsePage() {
         <div className="container mx-auto px-4 md:px-6 py-8 space-y-12">
           <ContentCarousel title="Continue Assistindo" contents={continueWatching} />
           <ContentCarousel title="Em Alta" contents={trendingContent} />
-          <ContentCarousel title="Para Crianças" contents={infantilContent} />
-          <ContentCarousel title="Para Jovens" contents={jovemContent} />
-          <ContentCarousel title="Para Adultos" contents={adultoContent} />
+          <ContentCarousel title="Iniciante" contents={infantilContent} />
+          <ContentCarousel title="Intermediário" contents={jovemContent} />
+          <ContentCarousel title="Avançado" contents={adultoContent} />
         </div>
       </main>
         <footer className="container mx-auto px-4 md:px-6 py-8 mt-12 text-center text-muted-foreground">

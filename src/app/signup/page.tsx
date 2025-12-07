@@ -79,9 +79,9 @@ export default function SignupPage() {
                   <SelectValue placeholder="Selecione um plano" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="infantil">Infantil</SelectItem>
-                  <SelectItem value="jovem">Jovem</SelectItem>
-                  <SelectItem value="adulto">Adulto</SelectItem>
+                  <SelectItem value="iniciante">Iniciante</SelectItem>
+                  <SelectItem value="intermediario">Intermediário</SelectItem>
+                  <SelectItem value="avancado">Avançado</SelectItem>
                 </SelectContent>
               </Select>
             </div>
