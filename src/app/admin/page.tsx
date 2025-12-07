@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { addDoc, collection } from 'firebase/firestore';
+import { addDoc, collection, doc, updateDoc } from 'firebase/firestore';
 import { useFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import {
@@ -37,12 +37,12 @@ export default function AdminPage() {
   const [ageRating, setAgeRating] = useState<AgeRating | ''>('');
   const [year, setYear] = useState(new Date().getFullYear());
   const [duration, setDuration] = useState('');
-  const [coverId, setCoverId] = useState('');
+  const [coverImageUrl, setCoverImageUrl] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!db || !title || !videoUrl || !ageRating || !coverId) {
+    if (!db || !title || !videoUrl || !ageRating || !coverImageUrl) {
       toast({
         variant: 'destructive',
         title: 'Erro de Validação',
@@ -55,18 +55,18 @@ export default function AdminPage() {
 
     try {
       const contentCollectionRef = collection(db, 'content');
-      const newDocRef = await addDoc(contentCollectionRef, {
+      const newDocRef = doc(contentCollectionRef);
+      
+      await addDoc(contentCollectionRef, {
+        id: newDocRef.id,
         title,
         description,
         videoUrl,
         ageRating,
         year,
         duration,
-        coverId,
+        coverImageUrl,
       });
-
-      // Atualiza o documento com seu próprio ID
-      // await updateDoc(newDocRef, { id: newDocRef.id });
 
       toast({
         title: 'Sucesso!',
@@ -80,7 +80,7 @@ export default function AdminPage() {
       setAgeRating('');
       setYear(new Date().getFullYear());
       setDuration('');
-      setCoverId('');
+      setCoverImageUrl('');
 
       // Redireciona para a página de browse após um pequeno delay
       setTimeout(() => router.push('/browse'), 1000);
@@ -126,6 +126,16 @@ export default function AdminPage() {
                   placeholder="Uma breve sinopse sobre o vídeo..."
                 />
               </div>
+               <div className="space-y-2">
+                <Label htmlFor="coverImageUrl">URL da Imagem de Capa</Label>
+                <Input
+                    id="coverImageUrl" value={coverImageUrl} onChange={(e) => setCoverImageUrl(e.target.value)}
+                    placeholder="https://exemplo.com/imagem.jpg" required type="url"
+                    />
+                <p className="text-xs text-muted-foreground">
+                    Cole a URL de uma imagem pública para a capa do vídeo.
+                </p>
+              </div>
               <div className="space-y-2">
                 <Label htmlFor="videoUrl">URL do Vídeo (YouTube)</Label>
                 <Input
@@ -151,24 +161,14 @@ export default function AdminPage() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="coverId">ID da Capa</Label>
-                    <Input
-                        id="coverId" value={coverId} onChange={(e) => setCoverId(e.target.value)}
-                        placeholder="Ex: 1, 2, 3..." required
-                        />
-                    <p className="text-xs text-muted-foreground">
-                        Use um número de 1 a 20 para o ID da imagem de capa.
-                    </p>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
                     <Label htmlFor="year">Ano de Lançamento</Label>
                     <Input
                         id="year" value={year} onChange={(e) => setYear(Number(e.target.value))}
                         type="number" required
                     />
                 </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <Label htmlFor="duration">Duração</Label>
                     <Input

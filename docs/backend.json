@@ -45,8 +45,9 @@
         "description": {
           "type": "string"
         },
-        "coverId": {
-          "type": "string"
+        "coverImageUrl": {
+          "type": "string",
+          "format": "uri"
         },
         "ageRating": {
           "type": "string",
@@ -63,7 +64,7 @@
           "type": "number"
         }
       },
-      "required": ["id", "title", "description", "coverId", "ageRating", "videoUrl", "duration", "year"]
+      "required": ["id", "title", "description", "coverImageUrl", "ageRating", "videoUrl", "duration", "year"]
     }
   },
   "auth": {

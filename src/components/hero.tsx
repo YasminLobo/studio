@@ -3,24 +3,21 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Play, Info } from 'lucide-react';
 import type { Content } from '@/lib/data';
-import { getImageById } from '@/lib/data';
 
 interface HeroProps {
   content: Content;
 }
 
 export function Hero({ content }: HeroProps) {
-  const { imageUrl, imageHint } = getImageById(content.coverId);
-
   return (
     <div className="relative h-[56.25vw] min-h-[400px] max-h-[80vh] w-full">
       <Image
-        src={imageUrl}
+        src={content.coverImageUrl}
         alt={`Cena de ${content.title}`}
         fill
         className="object-cover"
         priority
-        data-ai-hint={imageHint}
+        data-ai-hint="custom video cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/50 to-transparent" />

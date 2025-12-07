@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, { useEffect, useRef } from 'react';
 
@@ -15,9 +15,21 @@ interface VideoPlayerProps {
 }
 
 const getYouTubeVideoId = (url: string): string | null => {
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-    const match = url.match(regExp);
-    return (match && match[2].length === 11) ? match[2] : null;
+  try {
+    const urlObj = new URL(url);
+    if (urlObj.hostname === 'youtu.be') {
+      return urlObj.pathname.slice(1);
+    }
+    if (urlObj.hostname.includes('youtube.com') && urlObj.pathname.includes('watch')) {
+      return urlObj.searchParams.get('v');
+    }
+    if (urlObj.hostname.includes('youtube.com') && urlObj.pathname.includes('embed')) {
+      return urlObj.pathname.split('/')[2];
+    }
+  } catch (e) {
+    console.error('Invalid URL for YouTube video', e);
+  }
+  return null;
 };
 
 

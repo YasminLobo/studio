@@ -1,31 +1,41 @@
+'use client';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getContentById, getImageById } from '@/lib/data';
+import { getContentById } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/header';
 import { Badge } from '@/components/ui/badge';
 import { Play } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { Content } from '@/lib/data';
 
 export default function TitlePage({ params }: { params: { id: string } }) {
-  const content = getContentById(params.id);
+  const [content, setContent] = useState<Content | null | undefined>(null);
+
+  useEffect(() => {
+    const fetchedContent = getContentById(params.id);
+    setContent(fetchedContent);
+  }, [params.id]);
+
+  if (content === null) {
+    return <div>Carregando...</div>; // Ou um componente de skeleton
+  }
 
   if (!content) {
     notFound();
   }
-
-  const { imageUrl, imageHint } = getImageById(content.coverId);
 
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <div className="relative h-[40vh] md:h-[50vh]">
         <Image
-          src={imageUrl}
+          src={content.coverImageUrl}
           alt={`Fundo de ${content.title}`}
           fill
           className="object-cover"
-          data-ai-hint={imageHint}
+          data-ai-hint="custom video cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
       </div>
